@@ -5,9 +5,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const path = require("path");
 
-// Import routes
-const tenantRoutes = require("./routes/tenantRoutes");
-
+// Load environment variables
 dotenv.config();
 
 const app = express();
@@ -15,12 +13,18 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Serve frontend
+// Frontend
 app.use(express.static(path.join(__dirname, "public")));
 
-// Tenant APIs
+// Existing tenant APIs
+const tenantRoutes = require("./routes/tenantRoutes");
+
 app.use("/api/tenants", tenantRoutes);
+
+const roomRoutes = require("./routes/roomRoutes");
+app.use("/api/rooms", roomRoutes);
 
 // Test API
 app.get("/api/test", (req, res) => {
@@ -30,11 +34,21 @@ app.get("/api/test", (req, res) => {
     });
 });
 
-// Default API error route
-app.use((req, res) => {
+// API 404 handler
+app.use("/api", (req, res) => {
     res.status(404).json({
         success: false,
         message: "API route not found"
+    });
+});
+
+// Error handler
+app.use((error, req, res, next) => {
+    console.error("Server error:", error);
+
+    res.status(error.status || 500).json({
+        success: false,
+        message: error.message || "Internal server error"
     });
 });
 

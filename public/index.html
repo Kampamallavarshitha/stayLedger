@@ -1,20 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PG Rent Tracker</title>
+    <title>StayLedger - PG Management</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 
 <div class="app">
 
-    <!-- Sidebar -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="brand">
             <div class="brand-icon">P</div>
@@ -27,17 +28,9 @@
         <div class="menu-label">MAIN MENU</div>
 
         <nav>
-            <a href="#dashboard" class="nav-link active" data-section="dashboard">
-                <span>▦</span> Dashboard
-            </a>
-
-            <a href="#tenants" class="nav-link" data-section="tenants">
-                <span>♙</span> Tenants
-            </a>
-
-            <a href="#payments" class="nav-link" data-section="payments">
-                <span>₹</span> Rent Payments
-            </a>
+            <a href="#dashboard" class="nav-link active" data-section="dashboard"><span>▦</span> Dashboard</a>
+            <a href="#tenants" class="nav-link" data-section="tenants"><span>♙</span> Tenants</a>
+            <a href="#payments" class="nav-link" data-section="payments"><span>₹</span> Rent Payments</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -46,7 +39,6 @@
                 <h4>Need help?</h4>
                 <p>Manage your PG with ease.</p>
             </div>
-
             <div class="profile">
                 <div class="avatar">PG</div>
                 <div>
@@ -58,30 +50,25 @@
         </div>
     </aside>
 
-
-    <!-- Main Content -->
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- Header -->
         <header class="header">
             <div>
                 <p class="breadcrumb">Pages / <span id="pageName">Dashboard</span></p>
                 <h1 id="pageTitle">Dashboard Overview</h1>
                 <p class="subtitle">Welcome back! Here's what's happening today.</p>
             </div>
-
             <div class="header-right">
                 <div class="today-date" id="todayDate"></div>
                 <div class="notification">♧</div>
             </div>
         </header>
 
-
-        <!-- Dashboard -->
+        <!-- DASHBOARD SECTION -->
         <section id="dashboard" class="page-section">
 
             <div class="stats-grid">
-
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Total Tenants</span>
@@ -90,7 +77,6 @@
                     <h2 id="totalTenants">0</h2>
                     <p class="stat-description">Registered tenants</p>
                 </div>
-
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Rent Collected</span>
@@ -99,7 +85,6 @@
                     <h2 id="collectedRent">₹0</h2>
                     <p class="stat-description">This month</p>
                 </div>
-
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Pending Rent</span>
@@ -108,7 +93,6 @@
                     <h2 id="pendingRent">₹0</h2>
                     <p class="stat-description">Awaiting collection</p>
                 </div>
-
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Paid Tenants</span>
@@ -117,42 +101,30 @@
                     <h2 id="paidTenants">0</h2>
                     <p class="stat-description">Paid this month</p>
                 </div>
-
             </div>
-
 
             <div class="dashboard-grid">
 
-                <!-- Recent Payments -->
+                <!-- RECENT PAYMENTS -->
                 <div class="content-card recent-card">
                     <div class="card-heading">
                         <div>
                             <h3>Recent Rent Payments</h3>
                             <p>Latest payment activity</p>
                         </div>
-
-                        <button class="text-button" onclick="showSection('payments')">
-                            View all →
-                        </button>
+                        <button class="text-button" onclick="showSection('payments')">View all →</button>
                     </div>
-
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr>
-                                    <th>TENANT</th>
-                                    <th>ROOM</th>
-                                    <th>AMOUNT</th>
-                                    <th>STATUS</th>
-                                </tr>
+                                <tr><th>TENANT</th><th>ROOM</th><th>AMOUNT</th><th>STATUS</th></tr>
                             </thead>
                             <tbody id="recentPayments"></tbody>
                         </table>
                     </div>
                 </div>
 
-
-                <!-- Payment Summary -->
+                <!-- PAYMENT SUMMARY -->
                 <div class="content-card summary-card">
                     <div class="card-heading">
                         <div>
@@ -160,21 +132,18 @@
                             <p>Monthly collection status</p>
                         </div>
                     </div>
-
                     <div class="summary-circle" id="summaryCircle">
                         <div>
                             <h2 id="paidPercentage">0%</h2>
                             <p>Collected</p>
                         </div>
                     </div>
-
                     <div class="summary-details">
                         <div>
                             <span class="dot green-dot"></span>
                             <span>Paid</span>
                             <strong id="summaryPaid">0</strong>
                         </div>
-
                         <div>
                             <span class="dot orange-dot"></span>
                             <span>Pending</span>
@@ -185,195 +154,270 @@
 
             </div>
 
-
-            <!-- Pending Tenants -->
+            <!-- PENDING TENANTS -->
             <div class="content-card pending-card">
                 <div class="card-heading">
                     <div>
                         <h3>Pending Rent Payments</h3>
                         <p>Tenants with outstanding balances</p>
                     </div>
-
-                    <button class="text-button" onclick="showSection('payments')">
-                        View all →
-                    </button>
+                    <button class="text-button" onclick="showSection('payments')">View all →</button>
                 </div>
-
                 <div class="table-wrapper">
                     <table>
                         <thead>
-                            <tr>
-                                <th>TENANT</th>
-                                <th>ROOM</th>
-                                <th>RENT</th>
-                                <th>PENDING</th>
-                                <th>STATUS</th>
-                            </tr>
+                            <tr><th>TENANT</th><th>ROOM</th><th>RENT</th><th>PENDING</th><th>STATUS</th></tr>
                         </thead>
                         <tbody id="pendingList"></tbody>
                     </table>
                 </div>
             </div>
 
+            <!-- TENANT REGISTRATION QR -->
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Tenant Registration QR Code</h3>
+                        <p>Generate one common QR code for your PG entrance.</p>
+                    </div>
+                </div>
+
+                <div class="qr-dashboard-container">
+                    <div class="qr-info">
+                        <h2>Register New Tenants Easily</h2>
+                        <p>Display this QR code at your PG reception. New tenants can scan it using their mobile camera and complete their registration.</p>
+                        <div class="qr-steps">
+                            <div class="qr-step"><span>1</span><p>Display the QR code at your PG entrance.</p></div>
+                            <div class="qr-step"><span>2</span><p>Tenant scans the code using their phone.</p></div>
+                            <div class="qr-step"><span>3</span><p>Tenant opens the registration form.</p></div>
+                            <div class="qr-step"><span>4</span><p>Tenant selects a room and proceeds with registration.</p></div>
+                        </div>
+                    </div>
+
+                    <div class="qr-display-card">
+                        <div class="qr-brand">
+                            <div class="brand-icon">P</div>
+                            <h3>StayLedger</h3>
+                        </div>
+                        <h2>Scan to Register</h2>
+                        <p>PG Tenant Registration</p>
+                        <div id="dashboardQRCode"></div>
+                        <p class="qr-caption">Scan this code with your mobile camera</p>
+                        <div class="qr-url-group">
+                            <label for="qrRegistrationUrl">Registration URL</label>
+                            <input type="url" id="qrRegistrationUrl" placeholder="Enter registration URL">
+                        </div>
+                        <button type="button" class="primary-button" id="generateQRBtn">Generate QR Code</button>
+                        <div class="qr-action-buttons">
+                            <button type="button" id="downloadQRBtn">Download QR</button>
+                            <button type="button" id="printQRBtn">Print QR</button>
+                        </div>
+                        <p id="qrMessage"></p>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
-
-        <!-- Tenants Section -->
+        <!-- TENANTS SECTION -->
         <section id="tenants" class="page-section hidden">
-
             <div class="content-card">
-
                 <div class="card-heading">
                     <div>
                         <h3>Tenant Management</h3>
                         <p>Manage your registered PG tenants</p>
                     </div>
-
-                    <button class="primary-button" id="addTenantBtn">
-                        + Add New Tenant
-                    </button>
+                    <button class="primary-button" id="addTenantBtn">+ Add New Tenant</button>
                 </div>
-
                 <div class="toolbar">
-                    <input type="search" id="tenantSearch"
-                        placeholder="Search by tenant name or room...">
+                    <input type="search" id="tenantSearch" placeholder="Search by tenant name or room...">
                     <span id="tenantCount">0 tenants</span>
                 </div>
-
                 <div class="table-wrapper">
                     <table>
                         <thead>
-                            <tr>
-                                <th>TENANT</th>
-                                <th>PHONE</th>
-                                <th>ROOM</th>
-                                <th>MONTHLY RENT</th>
-                                <th>JOINING DATE</th>
-                                <th>ACTION</th>
-                            </tr>
+                            <tr><th>TENANT</th><th>PHONE</th><th>ROOM</th><th>MONTHLY RENT</th><th>JOINING DATE</th><th>ACTION</th></tr>
                         </thead>
-
                         <tbody id="tenantTable"></tbody>
                     </table>
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- Payments Section -->
+        <!-- PAYMENTS SECTION -->
         <section id="payments" class="page-section hidden">
-
             <div class="content-card">
-
                 <div class="card-heading">
                     <div>
                         <h3>Rent Payments</h3>
                         <p>Track monthly rent collection</p>
                     </div>
-
                     <input type="month" id="paymentMonth">
                 </div>
-
                 <div class="payment-overview">
-                    <div>
-                        <span>Total Rent</span>
-                        <h2 id="totalRent">₹0</h2>
-                    </div>
-
-                    <div>
-                        <span>Collected</span>
-                        <h2 id="paymentCollected">₹0</h2>
-                    </div>
-
-                    <div>
-                        <span>Outstanding</span>
-                        <h2 id="paymentPending">₹0</h2>
-                    </div>
+                    <div><span>Total Rent</span><h2 id="totalRent">₹0</h2></div>
+                    <div><span>Collected</span><h2 id="paymentCollected">₹0</h2></div>
+                    <div><span>Outstanding</span><h2 id="paymentPending">₹0</h2></div>
                 </div>
-
                 <div class="table-wrapper">
                     <table>
                         <thead>
-                            <tr>
-                                <th>TENANT</th>
-                                <th>ROOM</th>
-                                <th>RENT</th>
-                                <th>PAID</th>
-                                <th>BALANCE</th>
-                                <th>STATUS</th>
-                                <th>ACTION</th>
-                            </tr>
+                            <tr><th>TENANT</th><th>ROOM</th><th>RENT</th><th>PAID</th><th>BALANCE</th><th>STATUS</th><th>ACTION</th></tr>
                         </thead>
-
                         <tbody id="paymentTable"></tbody>
                     </table>
                 </div>
-
             </div>
-
         </section>
 
     </main>
-
 </div>
 
-
-<!-- Add Tenant Modal -->
+<!-- ADD TENANT MODAL -->
 <div class="modal-overlay hidden" id="tenantModal">
-
     <div class="modal">
-
         <div class="modal-heading">
             <div>
                 <h2>Add New Tenant</h2>
                 <p>Enter tenant information below.</p>
             </div>
-
             <button class="close-button" id="closeModal">×</button>
         </div>
-
         <form id="tenantForm">
-
             <label>Full Name</label>
-            <input type="text" id="tenantName"
-                placeholder="Enter tenant name" required>
-
+            <input type="text" id="tenantName" placeholder="Enter tenant name" required>
             <label>Phone Number</label>
-            <input type="tel" id="tenantPhone"
-                placeholder="10-digit mobile number"
-                pattern="[0-9]{10}" required>
-
+            <input type="tel" id="tenantPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
             <label>Room Number</label>
-            <input type="text" id="tenantRoom"
-                placeholder="Example: A-101" required>
-
+            <input type="text" id="tenantRoom" placeholder="Example: A-101" required>
             <label>Monthly Rent (₹)</label>
-            <input type="number" id="tenantRent"
-                placeholder="Enter monthly rent"
-                min="0" required>
-
+            <input type="number" id="tenantRent" placeholder="Enter monthly rent" min="0" required>
             <label>Joining Date</label>
             <input type="date" id="tenantJoining" required>
-
             <div class="modal-actions">
-                <button type="button" class="cancel-button"
-                    id="cancelModal">Cancel</button>
-
-                <button type="submit" class="primary-button">
-                    Save Tenant
-                </button>
+                <button type="button" class="cancel-button" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-button">Save Tenant</button>
             </div>
-
         </form>
-
     </div>
-
 </div>
 
-
 <script src="script.js"></script>
+
+<!-- QR CODE JAVASCRIPT -->
+<script>
+    const qrContainer = document.getElementById("dashboardQRCode");
+    const qrUrlInput = document.getElementById("qrRegistrationUrl");
+    const qrMessage = document.getElementById("qrMessage");
+    let generatedQR = false;
+
+    // Default registration URL
+    qrUrlInput.value = window.location.origin + "/register.html";
+
+    function generateDashboardQR() {
+        const registrationURL = qrUrlInput.value.trim();
+
+        if (!registrationURL) {
+            qrMessage.textContent = "Please enter a registration URL.";
+            return;
+        }
+
+        let parsedURL;
+        try {
+            parsedURL = new URL(registrationURL);
+        } catch {
+            qrMessage.textContent = "Please enter a valid URL.";
+            return;
+        }
+
+        if (!["http:", "https:"].includes(parsedURL.protocol)) {
+            qrMessage.textContent = "Only HTTP or HTTPS URLs are allowed.";
+            return;
+        }
+
+        if (typeof QRCode === "undefined") {
+            qrMessage.textContent = "QR library could not load. Check your internet connection.";
+            return;
+        }
+
+        qrContainer.innerHTML = "";
+        new QRCode(qrContainer, {
+            text: registrationURL,
+            width: 220,
+            height: 220,
+            colorDark: "#172033",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        generatedQR = true;
+        qrMessage.textContent = "QR code generated successfully.";
+    }
+
+    function getQRImage() {
+        const canvas = qrContainer.querySelector("canvas");
+        return canvas
+            ? canvas.toDataURL("image/png")
+            : qrContainer.querySelector("img")?.src;
+    }
+
+    document.getElementById("generateQRBtn")
+        .addEventListener("click", generateDashboardQR);
+
+    document.getElementById("downloadQRBtn").addEventListener("click", () => {
+        const imageURL = generatedQR && getQRImage();
+        if (!imageURL) {
+            qrMessage.textContent = "Please generate the QR code first.";
+            return;
+        }
+
+        const link = document.createElement("a");
+        link.href = imageURL;
+        link.download = "StayLedger-Tenant-Registration-QR.png";
+        link.click();
+    });
+
+    document.getElementById("printQRBtn").addEventListener("click", () => {
+        const imageURL = generatedQR && getQRImage();
+        if (!imageURL) {
+            qrMessage.textContent = "Please generate the QR code first.";
+            return;
+        }
+
+        const printWindow = window.open("", "_blank");
+        if (!printWindow) {
+            qrMessage.textContent = "Please allow pop-ups to print the QR code.";
+            return;
+        }
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>StayLedger Registration QR</title>
+                <style>
+                    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+                    h1 { color: #172033; }
+                    img { width: 260px; height: 260px; margin: 25px; }
+                </style>
+            </head>
+            <body>
+                <h1>StayLedger</h1>
+                <h2>Scan to Register</h2>
+                <img src="${imageURL}" alt="Tenant Registration QR">
+                <p>Scan this QR code to register for PG accommodation.</p>
+                <script>
+                    window.onload = function() { window.print(); };
+                <\/script>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    });
+
+    // Generate the QR code on page load
+    generateDashboardQR();
+</script>
 
 </body>
 </html>

@@ -1,0 +1,183 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #172033;
+}
+
+.page-container {
+    width: 100%;
+    padding: 25px 15px;
+}
+
+header {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+header h1 {
+    color: #2563eb;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.registration-card {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.form-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+form h3 {
+    margin: 25px 0 20px;
+    font-size: 17px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+}
+
+.form-group small {
+    display: block;
+    color: #64748b;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+.section-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 30px 0;
+}
+
+.rent-card {
+    background: #f1f5ff;
+    border: 1px solid #dbe5ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.rent-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.rent-card h2 {
+    font-size: 28px;
+    margin: 10px 0;
+    color: #2563eb;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.checkbox-group input {
+    width: auto;
+    margin-top: 3px;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .registration-card {
+        padding: 22px 18px;
+    }
+
+    .form-heading h2 {
+        font-size: 21px;
+    }
+}
